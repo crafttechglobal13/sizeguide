@@ -37,7 +37,7 @@ export async function loader({ request }) {
   try {
     const billingCheck = await billing.check({
       plans: ["Basic", "Pro"],
-      isTest: true,
+      isTest: false,
     });
     
     if (billingCheck.hasActivePayment) {
@@ -80,7 +80,7 @@ export async function action({ request }) {
   try {
     const billingCheck = await billing.check({
       plans: ["Basic", "Pro"],
-      isTest: true,
+      isTest: false,
     });
     
     if (billingCheck.hasActivePayment) {
