@@ -12,7 +12,7 @@ export const loader = async ({ request }) => {
     try {
       const billingCheck = await billing.check({
         plans: ["Basic", "Pro"],
-        isTest: true,
+        isTest: false,
       });
       
       if (billingCheck.hasActivePayment) {
