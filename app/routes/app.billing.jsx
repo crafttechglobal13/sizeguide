@@ -26,7 +26,7 @@ export async function loader({ request }) {
   try {
     const billingCheck = await billing.check({
       plans: ["Basic", "Pro"],
-      isTest: true,
+      isTest: false,
     });
     
     if (billingCheck.hasActivePayment) {
@@ -65,13 +65,13 @@ export async function action({ request }) {
     try {
       const billingCheck = await billing.check({
         plans: ["Basic", "Pro"],
-        isTest: true,
+        isTest: false,
       });
       const subscription = billingCheck.appSubscriptions[0];
       if (subscription) {
         await billing.cancel({
           subscriptionId: subscription.id,
-          isTest: true,
+          isTest: false,
           prorate: true,
         });
       }
@@ -84,10 +84,10 @@ export async function action({ request }) {
   try {
     await billing.require({
       plans: [billingPlan],
-      isTest: true,
+      isTest: false,
       onFailure: async () => billing.request({
         plan: billingPlan,
-        isTest: true,
+        isTest: false,
         returnUrl: `https://admin.shopify.com/store/${session.shop.replace('.myshopify.com', '')}/apps/${process.env.SHOPIFY_API_KEY}/app/billing`,
       }),
     });
@@ -190,7 +190,7 @@ export default function Billing() {
                   
                   <Box paddingBlockEnd="400">
                     <InlineStack align="start" blockAlign="baseline" gap="100">
-                      <Text variant="heading3xl" as="p">$4.99</Text>
+                      <Text variant="heading3xl" as="p">$49</Text>
                       <Text tone="subdued" as="span">/ month</Text>
                     </InlineStack>
                   </Box>
@@ -260,7 +260,7 @@ export default function Billing() {
                     
                     <Box paddingBlockEnd="400">
                       <InlineStack align="start" blockAlign="baseline" gap="100">
-                        <Text variant="heading3xl" as="p">$9.99</Text>
+                        <Text variant="heading3xl" as="p">$109</Text>
                         <Text tone="subdued" as="span">/ month</Text>
                       </InlineStack>
                     </Box>
